@@ -146,7 +146,7 @@ export function BulkRoomForm({ busy, run, onDone }) {
   };
   return <form className="staff-card bulk-room-form" onSubmit={submit}>
     <h2>Bulk add rooms</h2>
-    <p>Creates a range of room numbers in one step, e.g. prefix “1”, start 10, count 5 → 010, 011, 012, 013, 014. Existing numbers are skipped.</p>
+    <p>Creates a range of room numbers in one step, e.g. prefix “1”, start 10, count 5 → 1010, 1011, 1012, 1013, 1014 (prefix + zero-padded number). Existing numbers are skipped.</p>
     <div className="form-grid">
       <VoiceField label="Number prefix"><input maxLength={10} value={f.prefix} onChange={e => setF({ ...f, prefix: e.target.value })} /></VoiceField>
       <VoiceField label="Start number"><input required type="number" min="1" value={f.start} onChange={e => setF({ ...f, start: e.target.value })} /></VoiceField>

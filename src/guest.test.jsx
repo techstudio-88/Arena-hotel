@@ -9,6 +9,7 @@ vi.mock('@supabase/supabase-js', () => ({ createClient: () => ({ rpc: (...args) 
 import { GuestWebsite } from './GuestWebsite.jsx';
 
 beforeEach(() => {
+  window.history.replaceState(null, '', '/');
   state.rpc.mockReset();
   state.rpc.mockImplementation(name => {
     if (name === 'arena_public_settings') return Promise.resolve({ data: { hotel_name: 'Test Hotel', tagline: 'Stay easy.', phone: '9876543210' }, error: null });
