@@ -16,7 +16,7 @@ This is an implementation checklist, not a certification. The application is a p
 
 ## Guest website portal (added)
 
-- [ ] Restore Supabase access to project `kmstqmuhphtxiguinywh` (organization permissions), then apply `supabase/migrations/20261217150000_arena_guest_portal.sql`.
+- [x] Apply all 12 migrations in `supabase/migrations/` (incl. `20261217150000_arena_guest_portal.sql`) to project `ypqzwkbiwnhefqqtqgog` — done 2026-12-23 via the Supabase connector; verified 20 tables / 44 functions.
 - [ ] Verify on the live site: availability search → website booking → reference → manage-booking lookup → cancellation request appears in staff **Requests**.
 - [ ] Fill **Settings** (hotel name, contact, policies) so the website and statement show real details; add at least one promo code to test.
 - [ ] All earlier gates above still apply (accounts, notifications, backup, legal review, payment gateway).

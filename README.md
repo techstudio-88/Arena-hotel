@@ -13,7 +13,7 @@ npm run build
 
 Open the preview. The default view is the **public guest website** (availability search, instant booking with a reference, manage-booking lookup, cancellation/refund requests). From its header you can switch to the fictional browser-only demo (**Demo workspace**) or the separate connected staff workspace (**Staff sign in**). The demo and the connected workspace do not share data.
 
-> **Pending:** the guest website and the new staff pages (guests, requests, settings, promos, tape calendar) need `supabase/migrations/20261217150000_arena_guest_portal.sql` applied to the connected project. The connected Supabase account currently has no access to project `kmstqmuhphtxiguinywh`, so restore access and apply it first. Until then the site shows a friendly "call the hotel" message and the new staff pages load empty; everything else works.
+> **Supabase (applied 2026-12-23):** all 12 migrations in `supabase/migrations/` — including the guest portal — are applied to project `ypqzwkbiwnhefqqtqgog` ("Arena hotel"). The frontend uses `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` when set, otherwise the project URL and publishable key are built in as fallbacks. One-time setup remains: seed at least one room (Rooms page) and create the first staff Auth account + manager grant (steps below). Until rooms exist the website search returns no results.
 
 ## Connected staff workspace: implemented subset
 

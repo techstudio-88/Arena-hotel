@@ -11,8 +11,8 @@ import { TapeChart } from './TapeChart.jsx';
 import { bookingTotals, indiaDate } from './finance';
 
 // Publishable key only: access is controlled by Supabase Auth, RLS and RPC checks.
-const url = import.meta.env.VITE_SUPABASE_URL || 'https://kmstqmuhphtxiguinywh.supabase.co';
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_vNjbezseWHFTyIbzXigaxg_P0Y-3e0H';
+const url = import.meta.env.VITE_SUPABASE_URL || 'https://ypqzwkbiwnhefqqtqgog.supabase.co';
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_XrVuEft3fdMqIi9o2_ci5Q_Acmwglz-';
 const supabase = createClient(url, key);
 const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 const day = n => {const d=new Date();d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
