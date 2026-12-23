@@ -1,0 +1,22 @@
+# Production launch gates
+
+This is an implementation checklist, not a certification. The application is a prototype and is not ready for real hotel or guest records until the following are completed and independently verified.
+
+- [ ] Provision the first manager securely in Supabase; invite staff through an appropriate process, enforce strong authentication/MFA, review access, and test revocation on every role. No staff accounts have been created automatically.
+- [ ] Supply actual property details, room inventory, rate and tax rules. Implement compliant GST calculation, numbering, immutable invoices, credit notes and review them with an Indian tax professional. The current statement is **not** a tax invoice.
+- [ ] Implement and test real guest booking, multi-room inventory and provider-backed payments/refunds with verified server-side callbacks, idempotency and reconciliation. Current payment entries transfer no money.
+- [ ] Complete guest registration and legal ID/privacy requirements for the hotel's jurisdiction; establish retention, deletion, access-control and incident-response policies. Avoid collecting unnecessary identity data.
+- [ ] Implement encrypted, automated backups including Auth and storage, test restores to an isolated environment, and document recovery objectives. The manager JSON export is not a full or restorable backup.
+- [ ] Arrange independently reviewed security testing, dependency review, audit review, monitoring, rate limits, availability checks and documented incident response. Test real authenticated sessions across roles and devices.
+- [ ] Exercise booking conflicts, financial writes, kitchen delivery/checkout and cash close under concurrent multi-user load. List pages use paginated reads rather than a single consistent snapshot.
+- [ ] Finish operational recovery paths including cash-close corrections where appropriate, refunds after checkout, correction of delivered orders, and verified handling of partial failures.
+- [ ] Configure a production domain and hosting, HTTPS, authentication redirect URLs, email delivery, error monitoring and an operational support process. A local preview is not a deployment.
+- [ ] Implement and test closed-app push notifications with explicit consent, a service worker, subscription management, a secure delivery service and end-to-end delivery tests. Open-tab staff alerts and optional browser notifications require the app to remain open; sound is opt-in and browser/device controlled.
+- [ ] Perform a full end-to-end acceptance test with fictional data, then verify deployment configuration and obtain property owner approval before onboarding guests.
+
+## Guest website portal (added)
+
+- [ ] Restore Supabase access to project `kmstqmuhphtxiguinywh` (organization permissions), then apply `supabase/migrations/20261217150000_arena_guest_portal.sql`.
+- [ ] Verify on the live site: availability search → website booking → reference → manage-booking lookup → cancellation request appears in staff **Requests**.
+- [ ] Fill **Settings** (hotel name, contact, policies) so the website and statement show real details; add at least one promo code to test.
+- [ ] All earlier gates above still apply (accounts, notifications, backup, legal review, payment gateway).
