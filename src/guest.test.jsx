@@ -9,6 +9,7 @@ vi.mock('@supabase/supabase-js', () => ({ createClient: () => ({ rpc: (...args) 
 import { GuestWebsite } from './GuestWebsite.jsx';
 
 beforeEach(() => {
+  window.history.replaceState(null, '', '/');
   state.rpc.mockReset();
   state.rpc.mockImplementation(name => {
     if (name === 'arena_public_settings') return Promise.resolve({ data: { hotel_name: 'Test Hotel', tagline: 'Stay easy.', phone: '9876543210' }, error: null });
@@ -77,4 +78,12 @@ it('shows a friendly message when the booking RPCs are not deployed yet', async 
   render(<GuestWebsite onDemo={() => {}} onStaff={() => {}} />);
   await user.click(screen.getByRole('button', { name: /search rooms/i }));
   expect(await screen.findByText(/Online booking is not connected yet\. Please call the hotel/i)).toBeTruthy();
+});
+
+it('offers staff and demo entry links in the footer', () => {
+  render(<GuestWebsite onDemo={() => {}} onStaff={() => {}} />);
+  const staff = screen.getByRole('link', { name: /staff login/i });
+  expect(staff.getAttribute('href')).toBe('/staff');
+  const demo = screen.getByRole('link', { name: /demo workspace/i });
+  expect(demo.getAttribute('href')).toBe('/demo');
 });
