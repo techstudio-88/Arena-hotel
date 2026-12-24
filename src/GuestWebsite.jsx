@@ -43,6 +43,14 @@ export function GuestWebsite() {
   const [reqForm, setReqForm] = useState({ kind: 'cancellation', reason: '', amount: '' });
 
   useEffect(() => { let alive = true; supabase.rpc('arena_public_settings').then(({ data }) => { if (alive && data && typeof data === 'object') setSettings(data); }).catch(() => {}); return () => { alive = false; }; }, []);
+  useEffect(() => {
+    const els = [...document.querySelectorAll('.guest-shell [data-reveal]')];
+    if (!els.length) return;
+    if (typeof window.IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('in')); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, [view]);
 
   // Browser back/forward moves between home → results → manage instead of leaving the site.
   useEffect(() => {
@@ -60,12 +68,12 @@ export function GuestWebsite() {
   const goManage = () => { setConfirmed(null); setMyBooking(null); go('manage'); };
 
   async function search(e) {
-    e?.preventDefault(); setBusy(true); setError(''); setNotice('');
+    e?.preventDefault(); setBusy(true); setError(''); setNotice(''); setResults(null); go('results');
     try {
       const { data, error } = await supabase.rpc('arena_search_availability', { p_check_in: form.check_in, p_check_out: form.check_out, p_guests: Number(form.guests) });
       if (error) throw error;
-      setResults(data || []); go('results');
-    } catch (err) { setError(friendlyError(err)); } finally { setBusy(false); }
+      setResults(data || []);
+    } catch (err) { setError(friendlyError(err)); go('home'); } finally { setBusy(false); }
   }
 
   async function submitBooking(e) {
@@ -154,7 +162,7 @@ export function GuestWebsite() {
       )}
 
       {view === 'home' && confirmed && (
-        <section className="guest-confirm">
+        <section className="guest-confirm" data-reveal>
           <CheckCircle2 size={46} className="guest-confirm-icon" />
           <h1>Booking confirmed</h1>
           <p>Present this reference at the front desk. A copy of your details is below.</p>
@@ -174,10 +182,14 @@ export function GuestWebsite() {
       )}
 
       {view === 'results' && (
-        <section className="guest-results">
+        <section className="guest-results" data-reveal>
           <button className="guest-back" onClick={goHome}><ArrowLeft size={15} /> New search</button>
           <h1>Available rooms <span>{form.check_in} → {form.check_out} · {form.guests} guests</span></h1>
-          {!results?.length ? (
+          {busy ? (
+            <div className="guest-skeleton-grid" aria-hidden="true">
+              {[0, 1, 2].map(i => <div className="guest-skeleton-card" key={i}><div className="sk-img" /><div className="sk-line" /><div className="sk-line sk-short" /></div>)}
+            </div>
+          ) : !results?.length ? (
             <div className="guest-empty"><p>No rooms match these dates and guest count.</p><button className="btn secondary" onClick={goHome}>Change dates</button></div>
           ) : (
             <div className="guest-room-grid">{results.map(r => (
@@ -197,7 +209,7 @@ export function GuestWebsite() {
       )}
 
       {view === 'manage' && (
-        <section className="guest-manage">
+        <section className="guest-manage" data-reveal>
           <h1>Manage your booking</h1>
           <p>Enter the reference from your confirmation and the phone number used to book.</p>
           <form className="guest-lookup" onSubmit={lookupBooking}>
@@ -283,7 +295,7 @@ export function GuestWebsite() {
         </div>
       )}
 
-      <footer className="guest-footer">
+      <footer className="guest-footer" data-reveal>
         <div><b>{settings.hotel_name || 'Arena Hotel'}</b>{settings.address && <span>{settings.address}</span>}{settings.phone && <span>{settings.phone}</span>}{settings.email && <span>{settings.email}</span>}</div>
         <small>Website bookings are requests confirmed instantly by the hotel's live room list. No card is charged online.</small>
         <div className="guest-footer-links">
