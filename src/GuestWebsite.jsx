@@ -27,6 +27,14 @@ export function GuestWebsite() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [noticeOut, setNoticeOut] = useState(false);
+  useEffect(() => {
+    if (!notice || error) return;
+    setNoticeOut(false);
+    const t1 = setTimeout(() => setNoticeOut(true), 4200);
+    const t2 = setTimeout(() => { setNotice(''); setNoticeOut(false); }, 4520);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [notice, error]);
   const [selected, setSelected] = useState(null);
   const [booking, setBooking] = useState({ name: '', phone: '', email: '', promo: '', requests: '' });
   const [confirmed, setConfirmed] = useState(null);
@@ -114,7 +122,7 @@ export function GuestWebsite() {
         </nav>
       </header>
 
-      {(error || notice) && <div className={error ? 'guest-banner error' : 'guest-banner'} role="status">{error || notice}</div>}
+      {(error || notice) && <div className={error ? 'guest-banner error' : `guest-banner${noticeOut ? ' g-out' : ''}`} role="status">{error || notice}</div>}
 
       {view === 'home' && !confirmed && (
         <section className="guest-hero">
