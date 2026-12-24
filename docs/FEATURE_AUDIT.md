@@ -64,7 +64,7 @@ Every item from the requested feature list, checked against the codebase. ✅ = 
 
 ## Existing features kept
 
-Demo workspace (localStorage panels, photos, voice, panel switcher, autofill, notifications), staff workspace (auth, roles, housekeeping, maintenance, room service/kitchen, operations, team, reports, activity, alerts, cash close), and all six test suites remain in place — `npm test` passes **44/44** and `npm run build` succeeds.
+Demo workspace (localStorage panels, photos, voice, panel switcher, autofill, notifications), staff workspace (auth, roles, housekeeping, maintenance, room service/kitchen, operations, team, reports, activity, alerts, cash close), and all six test suites remain in place — `npm test` passes **45/45** and `npm run build` succeeds.
 
 ---
 
