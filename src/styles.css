@@ -177,6 +177,11 @@
 .guest-footer b{color:#f5e9da;display:block;font-size:13px}
 .guest-footer span{display:block;font-size:12px;line-height:1.6;color:#c9b5a2}
 .guest-footer small{font-size:11px;color:#96806c}
+.guest-footer-links{display:flex;gap:20px;justify-content:center;padding-top:12px;margin-top:6px;border-top:1px solid #3a2417}
+.guest-footer-links a{font-size:11px;font-weight:600;letter-spacing:.3px;color:#b39a83;text-decoration:none;transition:color .16s ease,transform .18s cubic-bezier(.34,1.56,.64,1)}
+.guest-footer-links a:hover{color:#e8b978}
+.guest-footer-links a:active{transform:scale(.96);transition-duration:.07s}
+.guest-footer-links a:focus-visible{outline:2px solid #b98141;outline-offset:2px;border-radius:4px}
 .guest-shell .btn{background:#6d4433;color:#fff;border:1px solid #6d4433;border-radius:12px;position:relative;overflow:hidden;box-shadow:0 14px 30px -18px rgba(109,68,51,.85);transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .16s ease,box-shadow .16s ease,filter .16s ease}
 .guest-shell .btn:hover{background:#5a3828;transform:translateY(-2px)}
 .guest-shell .btn:active{transform:scale(.96);transition-duration:.07s}

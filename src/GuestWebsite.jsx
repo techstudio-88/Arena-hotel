@@ -286,6 +286,10 @@ export function GuestWebsite() {
       <footer className="guest-footer">
         <div><b>{settings.hotel_name || 'Arena Hotel'}</b>{settings.address && <span>{settings.address}</span>}{settings.phone && <span>{settings.phone}</span>}{settings.email && <span>{settings.email}</span>}</div>
         <small>Website bookings are requests confirmed instantly by the hotel's live room list. No card is charged online.</small>
+        <div className="guest-footer-links">
+          <a href="/staff">Staff login</a>
+          <a href="/demo">Demo workspace</a>
+        </div>
       </footer>
     </div>
   );
